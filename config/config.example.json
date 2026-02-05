@@ -1,0 +1,30 @@
+{
+  "model_path": "models/best.onnx",
+  "image_base_url": "/images/", 
+  "camera_index": 0,
+  "detection_threshold": {
+    "head": 0.3,
+    "helmet": 0.5
+  },
+  "database": {
+    "path": "data/db/edge_data.db"
+  },
+  "storage": {
+    "image_dir": "data/images",
+    "max_local_days": 30,
+    "max_local_size_gb": 2
+  },
+   "obs": {
+    "endpoint": "",
+    "bucket_name": "",                    
+    "access_key": "",         
+    "secret_key": ""          
+  },
+  "huawei_cloud": { 
+    "server_uri": "", 
+    "port": 8883, 
+    "device_id": "",
+    "device_secret": ""
+  },
+  "mqtt": {} 
+}

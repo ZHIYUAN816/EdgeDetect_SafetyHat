@@ -1,0 +1,12 @@
+# 忽略 Python 缓存
+__pycache__/
+*.pyc
+
+# 忽略本地数据 (图片、数据库)
+data/images/
+data/db/
+
+# 🔥🔥🔥 忽略配置文件 (绝对不能传) 🔥🔥🔥
+config/config.json
+
+# 忽略虚拟环境 (如果有)
