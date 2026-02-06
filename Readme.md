@@ -14,18 +14,20 @@ edge_detector/
 ├── main.py # 主程序入口
 ├── config/
 │ └── config.json # 配置文件
+├── libs/ # 华为Iotda Python SDK
 ├── models/
 │ └── best.onnx # AI模型文件
 ├── data/ # 数据存储目录
 │ ├── db/ # 数据库目录
 │ │ └── edge_data.db # SQLite数据库文件
 │ └── images/ # 图片存储目录
-│ ├── alarms/ # 告警截图
-│ └── cache/ # 临时缓存图片
+│ │ └── alarms/ # 告警截图
 ├── src/ # 源代码目录
 │ ├── detector.py # AI检测引擎
 │ ├── storage.py # 本地存储管理
 │ ├── mqtt_client.py # MQTT通信
+│ ├── obs_client.py # Obs Http通信
 │ ├── state_manager.py # 状态管理
 │ └── utils.py # 工具函数
+│ └── main.py # 主函数
 └── requirements.txt # 依赖包列表
