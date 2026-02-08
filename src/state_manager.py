@@ -31,7 +31,12 @@ class StateManager:
                 self.state['device_id'] = cfg.get('huawei_cloud', {}).get('device_id', 'edge_detector_001')
         except: pass
 
+        # 1. 加载旧状态
         self._load_persistent_state()
+        
+        # 2. 【关键修复】初始化完成立刻保存一次
+        # 确保 last_status_update 被更新，防止它一直是 0
+        self.save_persistent_state()
 
     def _load_persistent_state(self):
         """加载持久化状态 (每日重置逻辑)"""
@@ -62,10 +67,6 @@ class StateManager:
                 json.dump(self.state, f, indent=2)
         except: pass
 
-    def set_work_mode(self, mode: str):
-        self.state['work_mode'] = mode
-        self.save_persistent_state()
-
     def set_cloud_connected(self, connected: bool):
         if not connected and self.state['cloud_connected']:
             self.state['reconnect_count'] += 1
@@ -80,16 +81,20 @@ class StateManager:
         # 不频繁保存，只更新内存
 
     def increment_alarms(self):
-        """[关键修复] 增加今日告警数 (别名)"""
+        """增加今日告警数"""
         self.state['alarms_today'] += 1
         self.save_persistent_state()
     
     # 兼容旧名字，防止报错
-    def increment_alarms_today(self):
-        self.increment_alarms()
+    # def increment_alarms_today(self):
+    #     self.increment_alarms()
 
     def get_work_mode(self) -> str:
         return self.state.get('work_mode', 'offline')
+    
+    def set_work_mode(self, mode: str):
+        self.state['work_mode'] = mode
+        self.save_persistent_state()
         
-    def is_online(self) -> bool:
-        return self.state['work_mode'] == 'online'
+    # def is_online(self) -> bool:
+    #     return self.state['work_mode'] == 'online'
